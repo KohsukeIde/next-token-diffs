@@ -1,0 +1,17 @@
+{
+ "name": "B_base9b_G_a",
+ "edits": [
+  {
+   "layer": 19,
+   "dir": "u15",
+   "cols": "frac:0.017857",
+   "beta": "src"
+  },
+  {
+   "layer": 27,
+   "dir": "u19",
+   "cols": "frac:0.017857",
+   "beta": "src"
+  }
+ ]
+}

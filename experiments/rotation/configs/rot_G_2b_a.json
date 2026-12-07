@@ -1,0 +1,17 @@
+{
+ "name": "G_2b_a",
+ "edits": [
+  {
+   "layer": 15,
+   "dir": "u15",
+   "cols": "frac:0.017857",
+   "beta": "src"
+  },
+  {
+   "layer": 19,
+   "dir": "u19",
+   "cols": "frac:0.017857",
+   "beta": "src"
+  }
+ ]
+}

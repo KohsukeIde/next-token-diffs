@@ -1,0 +1,43 @@
+{
+  "title": "Next-Token Diffs: code for \"You Can Move Weight Edits from a Tiny LLM to Models up to 64× Bigger\"",
+  "upload_type": "software",
+  "description": "<p>Code for moving a weight edit made in a small language model into bigger models.</p>",
+  "creators": [
+    {
+      "name": "Ide, Kohsuke"
+    },
+    {
+      "name": "Takehi, Rikiya"
+    },
+    {
+      "name": "Minesawa, So"
+    },
+    {
+      "name": "Takezaki, Shumpei"
+    },
+    {
+      "name": "Fukuhara, Yoshihiro"
+    },
+    {
+      "name": "Kataoka, Hirokatsu"
+    },
+    {
+      "name": "Satoh, Yutaka"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "model editing",
+    "weight transfer",
+    "language models",
+    "next-token prediction"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://kohsukeide.github.io/blog/posts/weight-edit-files/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other",
+      "scheme": "url"
+    }
+  ]
+}

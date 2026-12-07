@@ -1,0 +1,17 @@
+{
+ "name": "B_base2b_G_a_r0n",
+ "edits": [
+  {
+   "layer": 15,
+   "dir": "r0_15",
+   "cols": "frac:0.017857",
+   "beta": 10.9677
+  },
+  {
+   "layer": 19,
+   "dir": "r0_19",
+   "cols": "frac:0.017857",
+   "beta": 10.3125
+  }
+ ]
+}

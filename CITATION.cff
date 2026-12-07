@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the blog post below."
+type: software
+title: "Next-Token Diffs"
+abstract: "Code for moving a weight edit made in a small language model into bigger models."
+authors:
+  - family-names: Ide
+    given-names: Kohsuke
+  - family-names: Takehi
+    given-names: Rikiya
+  - family-names: Minesawa
+    given-names: So
+  - family-names: Takezaki
+    given-names: Shumpei
+  - family-names: Fukuhara
+    given-names: Yoshihiro
+  - family-names: Kataoka
+    given-names: Hirokatsu
+  - family-names: Satoh
+    given-names: Yutaka
+license: MIT
+url: "https://kohsukeide.github.io/blog/posts/weight-edit-files/"
+keywords:
+  - model editing
+  - weight transfer
+  - language models
+  - next-token prediction
+preferred-citation:
+  type: blog
+  title: "You Can Move Weight Edits from a Tiny LLM to Models up to 64× Bigger"
+  authors:
+    - family-names: Ide
+      given-names: Kohsuke
+    - family-names: Takehi
+      given-names: Rikiya
+    - family-names: Minesawa
+      given-names: So
+    - family-names: Takezaki
+      given-names: Shumpei
+    - family-names: Fukuhara
+      given-names: Yoshihiro
+    - family-names: Kataoka
+      given-names: Hirokatsu
+    - family-names: Satoh
+      given-names: Yutaka
+  year: 2026
+  month: 12
+  url: "https://kohsukeide.github.io/blog/posts/weight-edit-files/"
