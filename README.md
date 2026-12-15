@@ -2,7 +2,7 @@
 
 # Code for moving a weight edit made in a small language model into bigger models
 
-### [Blog post](https://kohsukeide.github.io/blog/posts/weight-edit-files/) | Files on Hugging Face (coming soon)
+### [Blog post](https://kohsukeide.github.io/blog/posts/weight-edit-files/) | [Files on Hugging Face](https://huggingface.co/datasets/idekoh/next-token-diffs)
 
 [Kohsuke Ide](https://kohsukeide.github.io/), [Rikiya Takehi](https://rikiyat.github.io/), [So Minesawa](https://sominesawa.github.io/), [Shumpei Takezaki](https://shumpei-takezaki.github.io/), [Yoshihiro Fukuhara](https://gatheluck.net/home/), [Hirokatsu Kataoka](https://hirokatsukataoka.net/), [Yutaka Satoh](https://satoh-yutaka.github.io/)
 
@@ -31,7 +31,17 @@ pip install -e '.[eval]'
 export NTDIFF_ROOT=$PWD/work
 ```
 
-The post's files will be released on Hugging Face (coming soon).
+A Hugging Face cache inside `$NTDIFF_ROOT` has to be `$NTDIFF_ROOT/hf_home`, since the trainers refuse other paths under
+the root. The default cache outside it works as is.
+
+The post's files are on Hugging Face ([idekoh/next-token-diffs](https://huggingface.co/datasets/idekoh/next-token-diffs)). They hold the loop fix
+(`files/loop_random_text`), the RL update (`files/rl`) and the rule (`files/tvfd_ruleA`), with the two inputs of
+`scripts/make_file.sh`, `data/random_text.jsonl` and `data/chat_held.jsonl` (its default carrier `chat` leaves the
+prompts in the latter out of the file).
+
+```bash
+hf download idekoh/next-token-diffs --repo-type dataset --local-dir $NTDIFF_ROOT
+```
 
 <details>
 <summary>Models</summary>
@@ -47,12 +57,18 @@ bash scripts/build_sources.sh     # -> models/base, models/p50c
 The Qwen3.5 recipients are trained and evaluated as text-only checkpoints:
 
 ```bash
-hf download Qwen/Qwen3.5-2B --local-dir $NTDIFF_ROOT/models/Qwen3.5-2B
+hf download Qwen/Qwen3.5-2B --revision 15852e8c16360a2fea060d615a32b45270f8a8fc --local-dir $NTDIFF_ROOT/models/Qwen3.5-2B
 RELEASE=$NTDIFF_ROOT/models/Qwen3.5-2B OUTPUT_DIR=$NTDIFF_ROOT/models/base2b bash scripts/export_text.sh   # likewise 4B, 9B, 27B
 ```
 
+The post used revisions `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` (4B), `c202236235762e1c871ad0ccb60c8ee5ba337b9a` (9B)
+and `fc05daec18b0a78c049392ed2e771dde82bdf654` (27B).
+
 The other recipients are used as released: `models/qwen25_7b`, `models/qwen25_14b` (Qwen2.5), `models/qwen3_17b`,
-`models/smol3_3b`, `models/olmo3_7bt`, `models/r1qwen15b`, `models/r1qwen7b`, `models/r1llama8b`.
+`models/smol3_3b`, `models/olmo3_7bt`, `models/r1qwen15b`, `models/r1qwen7b`, `models/r1llama8b`. The commands in
+`experiments/commands/` call the two Qwen2.5 models `models/q25_7b` and `models/q25_14b`. The RL update's pair is
+`models/q25_05b` (Qwen2.5-0.5B) and `models/q25_05b_dt`, which `experiments/rl/apply_dt_mask.py` builds from it with
+Deletion Tuning's released mask (the command is in [experiments/commands/rl.md](experiments/commands/rl.md)).
 
 Evaluation data goes in `datasets/`: `MATH-500/test.jsonl` (HuggingFaceH4/MATH-500), `AIME/aime24/` (math-ai/aime24)
 and `AIME/aime25/` (math-ai/aime25).
@@ -62,12 +78,27 @@ and `AIME/aime25/` (math-ai/aime25).
 ## Usage
 
 ```bash
-bash scripts/rotation_edit.sh                  # rotation edit: the loop fix into Qwen3.5-2B
 bash scripts/make_file.sh                      # next-token diff: write the loop fix's file
+bash scripts/rotation_edit.sh                  # rotation edit: the loop fix into Qwen3.5-2B, on the file's text
 SIZE=2b bash configs/loop_random_text.sh       # train Qwen3.5-2B on the file (one GPU)
 MODEL_PATH="$NTDIFF_ROOT/runs/rrand_2b/ckpt" OUTPUT_DIR="$NTDIFF_ROOT/runs/eval_rrand_2b_math500" bash scripts/eval_math.sh
 bash scripts/read_file.sh                      # print records of the file with only the tokenizer
 ```
+
+## Reproducing the post's numbers
+
+- MATH-500 numbers merge eight shards. Run `scripts/eval_math.sh` with `SHARD=$i/8` and `OUTPUT_DIR=<dir>/s${i}of8` for
+  `i` from 0 to 7, then `python experiments/_shared/merge_eval.py <dir>`.
+- The defaults are the post's headline sampler (presence penalty 1.5, temperature 0.6). The comparison across sizes on
+  the first page adds `--presence-penalty 0`.
+- The loop fix's numbers are means of two runs, two training runs for the students (`SEED=1` gives the second) and two
+  sampling seeds for the rotation edit (`--seed 1`). The rotation edit's checkpoint is
+  `$NTDIFF_ROOT/runs/rotation_edit_base2b/edit/ckpt`.
+- The RL update's numbers use greedy decoding,
+  `MAX_TOKENS=4096 SAMPLES=1 bash scripts/eval_math.sh --prompt q25 --thinking 0 --presence-penalty 0 --temperature 0`.
+  Its rotation into Qwen2.5-7B has no script. Its commands are under `rdCr_7b_r16` in
+  [experiments/commands/rotation_edits.md](experiments/commands/rotation_edits.md) and read the RL file as
+  `runs/py/dumpT_dtc`, which is `files/rl` on Hugging Face.
 
 ## Code for each section of the post
 
