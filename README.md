@@ -2,7 +2,7 @@
 
 # Code for moving a weight edit made in a small language model into bigger models
 
-### [Blog post](https://kohsukeide.github.io/blog/posts/weight-edit-files/) | [Files on Hugging Face](https://huggingface.co/datasets/idekoh/next-token-diffs)
+### [Blog post](https://kohsukeide.github.io/blog/posts/weight-edit-files/) | [Files on Hugging Face](https://huggingface.co/datasets/idekoh/next-token-diffs) | [Models on Hugging Face](https://huggingface.co/idekoh)
 
 [Kohsuke Ide](https://kohsukeide.github.io/), [Rikiya Takehi](https://rikiyat.github.io/), [So Minesawa](https://sominesawa.github.io/), [Shumpei Takezaki](https://shumpei-takezaki.github.io/), [Yoshihiro Fukuhara](https://gatheluck.net/home/), [Hirokatsu Kataoka](https://hirokatsukataoka.net/), [Yutaka Satoh](https://satoh-yutaka.github.io/)
 
@@ -42,6 +42,12 @@ prompts in the latter out of the file).
 ```bash
 hf download idekoh/next-token-diffs --repo-type dataset --local-dir $NTDIFF_ROOT
 ```
+
+The edited models of the post are on Hugging Face as well. The loop fix moved into Qwen3.5-2B is there both ways,
+as a rotation edit ([Qwen3.5-2B-loop-fix-rotation-edit](https://huggingface.co/idekoh/Qwen3.5-2B-loop-fix-rotation-edit)) and learned from its
+next-token diff ([Qwen3.5-2B-loop-fix-next-token-diff](https://huggingface.co/idekoh/Qwen3.5-2B-loop-fix-next-token-diff)). The RL update of
+Qwen2.5-0.5B rotated into Qwen2.5-7B, 14B and 32B is in [Qwen2.5-7B-RL-rotation-edit](https://huggingface.co/idekoh/Qwen2.5-7B-RL-rotation-edit),
+[Qwen2.5-14B-RL-rotation-edit](https://huggingface.co/idekoh/Qwen2.5-14B-RL-rotation-edit) and [Qwen2.5-32B-RL-rotation-edit](https://huggingface.co/idekoh/Qwen2.5-32B-RL-rotation-edit).
 
 <details>
 <summary>Models</summary>
