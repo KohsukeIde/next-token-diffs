@@ -2,7 +2,7 @@
 
 # Code for moving a weight edit made in a small language model into bigger models
 
-### [Blog post](https://kohsukeide.github.io/blog/posts/weight-edit-files/) | [Files on Hugging Face](https://huggingface.co/datasets/idekoh/next-token-diffs) | [Models on Hugging Face](https://huggingface.co/idekoh)
+<a href="https://kohsukeide.github.io/blog/posts/weight-edit-files/"><img src="https://img.shields.io/badge/Blog_post-2563EB?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgPiA8cGF0aCBkPSJNMTIgNXYxNiIgLz4gPHBhdGggZD0iTTIwLjAwMSAxOUEyIDIgMCAwIDAgMjIgMTdWNWEyIDIgMCAwIDAtMS45OTktMkwxNiAzLjAwMkE1IDUgMCAwIDAgMTIgNWE1IDUgMCAwIDAtNC0ySDRhMiAyIDAgMCAwLTIgMnYxMmEyIDIgMCAwIDAgMS45OTkgMkg4YTUgNSAwIDAgMSA0IDIgNSA1IDAgMCAxIDQtMnoiIC8%2BIDwvc3ZnPg%3D%3D" alt="Blog post"></a>&nbsp;<a href="https://huggingface.co/datasets/idekoh/next-token-diffs"><img src="https://img.shields.io/badge/Files-Hugging_Face-FFD21E?logo=huggingface" alt="Files on Hugging Face"></a>&nbsp;<a href="https://huggingface.co/idekoh"><img src="https://img.shields.io/badge/Models-Hugging_Face-FFD21E?logo=huggingface" alt="Models on Hugging Face"></a>
 
 [Kohsuke Ide](https://kohsukeide.github.io/), [Rikiya Takehi](https://rikiyat.github.io/), [So Minesawa](https://sominesawa.github.io/), [Shumpei Takezaki](https://shumpei-takezaki.github.io/), [Yoshihiro Fukuhara](https://gatheluck.net/home/), [Hirokatsu Kataoka](https://hirokatsukataoka.net/), [Yutaka Satoh](https://satoh-yutaka.github.io/)
 
